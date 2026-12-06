@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>法國高商全攻略｜Grandes Écoles 入學、學費、獎學金與校區分布總覽</title>
+  <meta name="description" content="完整彙整法國 16 所頂尖高等商學院（HEC、ESSEC、ESCP、EDHEC、emlyon、SKEMA、NEOMA、Audencia 等）MiM/MSc 入學門檻、學費比較、獎學金管道、法國各地區生活費與兩年預算試算。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge" aria-hidden="true">FR</span>
+        <div class="brand-text">
+          <span class="brand-title">法國高商全攻略</span>
+          <span class="brand-sub">Grandes Écoles de Commerce</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#degrees">MiM 與 MBA</a>
+        <a href="#directory">高商總覽</a>
+        <a href="#map-section">學校地理與宿舍地圖</a>
+        <a href="#scholarships">獎學金攻略</a>
+        <a href="#calculator">預算試算</a>
+        <a href="#timeline">申請時間軸</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="切換選單" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero 區 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">2025 / 2026 入學季資料庫彙整・台灣學生視角</div>
+          <h1>一站看懂法國各高商：<br />入學門檻、學費、獎學金與校區分布</h1>
+          <p class="hero-desc">
+            整合 SIGEM Top 16 權威梯隊與台灣學生最常申請之法國高等商學院（HEC Paris、ESSEC、ESCP、EDHEC、emlyon、SKEMA 等），提供即時篩選、互動式法國校區生活費地圖、並排比較與留法兩年總預算試算。
+          </p>
+          <div class="hero-actions">
+            <a href="#directory" class="btn btn-primary">瀏覽 16 所法國高商</a>
+            <a href="#calculator" class="btn btn-outline">試算留法總預算</a>
+          </div>
+          <div class="hero-note">
+            <span>💡 申請重點：</span>想同時申請 HEC、ESCP、emlyon、SKEMA、Audencia 五校 MiM，可透過 <a href="https://www.joinaschoolinfrance.com/" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;">Join a School in France 聯招官網 ↗</a>（原 SAI）一次送件與面試；後續簽證則經由 <a href="https://www.taiwan.campusfrance.org/" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;">Campus France Taiwan ↗</a> 辦理。
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-value">16 所</div>
+            <div class="stat-label">核心三認證高商</div>
+            <div class="stat-sub">涵蓋 Top 5 至公立體系高商</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">€21k – €60k</div>
+            <div class="stat-label">2 年 MiM 總學費區間</div>
+            <div class="stat-sub">公立附屬約 2.1 萬 / Top 5 約 4.4–6 萬</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">15 座城市</div>
+            <div class="stat-label">全法校區生活費對照</div>
+            <div class="stat-sub">巴黎 €1,100+ vs 外省 €700 起</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">5 大管道</div>
+            <div class="stat-label">獎學金與減免整合</div>
+            <div class="stat-sub">校內減免、Eiffel、留法精英、學徒制</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MiM vs MBA 定義區 -->
+    <section id="degrees" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>學制解析：MiM 與 MBA 定義及核心差異</h2>
+            <p id="degreeIntroText">申請法國高商前，先區分應屆生主流的「MiM 管理碩士」與職場人士的「MBA 企業管理碩士」（另附 MSc 專業碩士對照）。</p>
+          </div>
+        </div>
+        <div class="degree-cards-grid" id="degreeCardsGrid"></div>
+        <div class="table-wrap" style="margin-top:1.35rem;">
+          <table class="schools-table">
+            <thead>
+              <tr>
+                <th style="width:140px;">比較維度</th>
+                <th>MiM / PGE（管理碩士）</th>
+                <th>MBA（企業管理碩士）</th>
+                <th>MSc（專業理學碩士）</th>
+              </tr>
+            </thead>
+            <tbody id="degreeCompareBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 高商總覽與篩選區 -->
+    <section id="directory" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>法國高商總覽與條件篩選</h2>
+            <p>支援依 SIGEM 梯隊、法國城市/大區、GMAT 規定、申請管道與學費上限即時篩選，亦可切換「卡片 / 比較表格」檢視。</p>
+          </div>
+          <div class="view-switch" role="group" aria-label="檢視模式切換">
+            <button class="view-btn active" data-view="cards" id="viewCardsBtn">卡片檢視</button>
+            <button class="view-btn" data-view="table" id="viewTableBtn">精簡總表</button>
+          </div>
+        </div>
+
+        <!-- 篩選工具列 -->
+        <div class="filter-panel">
+          <div class="filter-row">
+            <div class="filter-group filter-search">
+              <label for="searchInput">關鍵字搜尋</label>
+              <input type="search" id="searchInput" placeholder="搜尋校名、城市、強項（如：金融、精品、航太、葡萄酒、里昂）" />
+            </div>
+
+            <div class="filter-group">
+              <label for="tierFilter">SIGEM 梯隊</label>
+              <select id="tierFilter">
+                <option value="all">全部梯隊</option>
+                <option value="top5">Top 5 頂尖名校</option>
+                <option value="top10">Top 6–10 強校</option>
+                <option value="top15">Top 11–16 特色與高 CP 值名校</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="cityFilter">校區所在城市</label>
+              <select id="cityFilter">
+                <option value="all">全法國所有城市</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="gmatFilter">GMAT / GRE 要求</label>
+              <select id="gmatFilter">
+                <option value="all">不限</option>
+                <option value="required">強制 / 核心要求</option>
+                <option value="optional">非強制 / 選修或建議</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="routeFilter">申請管道</label>
+              <select id="routeFilter">
+                <option value="all">全部管道</option>
+                <option value="join-france">支援 Join a School in France 聯招</option>
+                <option value="direct">校方官網獨立申請</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="dormFilter">校內宿舍有無</label>
+              <select id="dormFilter">
+                <option value="all">不限</option>
+                <option value="on-campus">有校內 / 校方管理宿舍</option>
+                <option value="partner">無自營宿舍（合作平台 / CROUS）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-row filter-row-bottom">
+            <div class="filter-group filter-range">
+              <label for="tuitionRange">
+                2 年 MiM 最低預估總學費上限：<strong id="tuitionRangeVal">€60,000（不限）</strong>
+              </label>
+              <input type="range" id="tuitionRange" min="22000" max="60000" step="1000" value="60000" />
+            </div>
+
+            <div class="filter-group">
+              <label for="sortSelect">排序方式</label>
+              <select id="sortSelect">
+                <option value="rank">SIGEM 排名（由前到後）</option>
+                <option value="tuition-asc">MiM 學費（由低到高）</option>
+                <option value="tuition-desc">MiM 學費（由高到低）</option>
+                <option value="living-asc">主校區生活費（由低到高）</option>
+              </select>
+            </div>
+
+            <div class="filter-meta">
+              <span id="resultCount">顯示 16 / 16 所高商</span>
+              <button class="btn-link" id="resetFiltersBtn" type="button">重設條件</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 學校列表容器 -->
+        <div id="schoolsGrid" class="schools-grid"></div>
+
+        <!-- 精簡總表容器 -->
+        <div id="schoolsTableWrap" class="table-wrap hidden">
+          <table class="schools-table">
+            <thead>
+              <tr>
+                <th>SIGEM</th>
+                <th>學校名稱</th>
+                <th>主要校區（大區）</th>
+                <th>2 年 MiM 學費參考</th>
+                <th>校內宿舍</th>
+                <th>GMAT / GRE</th>
+                <th>英文門檻</th>
+                <th>申請管道</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="schoolsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 校區地圖與生活費區 -->
+    <section id="map-section" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>法國 16 所高商地理位置與校區生活費地圖</h2>
+            <p>直接在地圖上查看 16 所高商主校區分布（巴黎郊區、里爾、里昂、南法、大西洋岸等）、有無附宿舍與當地每月生活費。</p>
+          </div>
+          <div class="view-switch" role="group" aria-label="地圖模式切換">
+            <button class="view-btn active" data-map="svg" id="mapSvgBtn" type="button">手繪全法精細地圖 (16 校＋巴黎放大)</button>
+            <button class="view-btn" data-map="geo" id="mapGeoBtn" type="button">OpenStreetMap 街景模式</button>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-card">
+            <div class="map-legend">
+              <span><i class="dot dot-paris"></i> Top 5 頂尖名校</span>
+              <span><i class="dot dot-mid"></i> Top 6–10 強校</span>
+              <span><i class="dot dot-budget"></i> Top 11–16 特色與高 CP 值名校</span>
+              <span>🏠 含校內／校方管理宿舍</span>
+            </div>
+
+            <!-- 全法自繪高精細向量地圖（預設顯示，包含海岸線、五大河流、科西嘉島與大巴黎放大圖） -->
+            <div class="svg-map-wrap" id="svgMapContainer">
+              <svg id="franceMapSvg" viewBox="0 0 680 600" role="img" aria-label="法國 16 所高商地理位置精細向量地圖">
+                <g id="mapBaseLayer"></g>
+                <g id="mapNodesGroup"></g>
+              </svg>
+            </div>
+
+            <!-- 選用：真實互動地理地圖 (Leaflet + OpenStreetMap) -->
+            <div id="geoMapContainer" class="geo-map-container hidden"></div>
+
+            <p class="map-tip">提示：本圖依真實經緯度比例繪製全法海岸線、塞納河／羅亞爾河／隆河／加龍河／萊茵河與大巴黎放大圖；點擊任一學校標記即可在右側檢視生活費、宿舍與校區詳情。</p>
+          </div>
+
+          <div class="city-detail-card" id="cityDetailPanel">
+            <!-- 由 app.js 動態渲染 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 獎學金攻略區 -->
+    <section id="scholarships" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>台灣學生留法高商獎學金全攻略</h2>
+            <p>私立高商學費高昂，但善用「學校早鳥/優秀減免 + 政府生活費獎學金 + 企業學徒制」，實際自付總成本可大幅降低。</p>
+          </div>
+        </div>
+
+        <div class="scholarships-grid" id="scholarshipsGrid"></div>
+
+        <div class="callout-box">
+          <h3>🎯 台灣申請者最常見的「獎學金疊加策略」</h3>
+          <div class="strategy-steps">
+            <div class="strategy-item">
+              <span class="step-badge">1</span>
+              <div>
+                <strong>搶攻 Round 1（10–12 月）拿校內減免</strong>
+                <p>第一梯次錄取最容易拿 15%–50% 學費減免與早鳥折扣，同時獲得學校提名 <strong>Eiffel 艾菲爾獎學金</strong> 的資格。</p>
+              </div>
+            </div>
+            <div class="strategy-item">
+              <span class="step-badge">2</span>
+              <div>
+                <strong>隔年 2–3 月申請「France Excellence 留法精英獎學金」</strong>
+                <p>即便未獲 Eiffel，台灣學生仍可憑高商錄取信向法國在台協會申請此獎學金，爭取每月約 €860–€1,000 生活補助及免簽證費。</p>
+              </div>
+            </div>
+            <div class="strategy-item">
+              <span class="step-badge">3</span>
+              <div>
+                <strong>法語達 B2 者評估「學徒制 Alternance」</strong>
+                <p>ESSEC、EDHEC、NEOMA、KEDGE、MBS 等校支援第二年轉學徒制，企業全額幫付該年學費並發放月薪，省下 €15,000–€28,000+。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 兩年留法總預算試算機 -->
+    <section id="calculator" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>兩年留法總預算試算機（MiM / Grande École）</h2>
+            <p>挑選目標高商與居住城市，套入預估獎學金減免與生活型態，快速掌握 24 個月學費＋生活費總資金需求。</p>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="calc-field">
+              <label for="calcSchool">1. 選擇目標高商</label>
+              <select id="calcSchool"></select>
+            </div>
+
+            <div class="calc-field">
+              <label for="calcCity">2. 選擇主要居住城市（預設帶入主校區）</label>
+              <select id="calcCity"></select>
+            </div>
+
+            <div class="calc-field">
+              <label for="calcLifestyle">3. 生活開銷型態</label>
+              <select id="calcLifestyle">
+                <option value="frugal">精省型（學生宿舍/合租＋自煮與 CROUS 食堂）</option>
+                <option value="standard" selected>標準型（一般私租/合租＋正常社交與交通）</option>
+                <option value="comfort">寬裕型（獨立套房＋較頻繁旅遊與外食）</option>
+              </select>
+            </div>
+
+            <div class="calc-field">
+              <label for="calcWaiver">4. 校內獎學金 / 早鳥減免政策（依所選學校動態切換）</label>
+              <select id="calcWaiver"></select>
+              <div id="calcCustomWaiverWrap" class="hidden" style="margin-top:0.5rem;">
+                <label for="calcCustomWaiver" style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:0.25rem;">自訂總學費減免百分比（0% – 100%）</label>
+                <input type="number" id="calcCustomWaiver" value="15" min="0" max="100" step="1" />
+              </div>
+            </div>
+
+            <div class="calc-field calc-checks">
+              <label class="checkbox-label">
+                <input type="checkbox" id="calcFranceExcellence" />
+                <span>納入 France Excellence 留法精英補助（10 個月 × €860/月 = €8,600）</span>
+              </label>
+
+              <label class="checkbox-label">
+                <input type="checkbox" id="calcAlternance" />
+                <span><strong>啟用企業學徒制（Alternance）</strong>（由企業負擔第 2 年 50% 總學費，並依設定領取月薪）</span>
+              </label>
+              <div id="calcAlternanceHint" class="alternance-hint"></div>
+
+              <div id="alternanceSalaryPanel" class="alternance-panel hidden">
+                <div class="alternance-row">
+                  <div>
+                    <label for="calcAlternanceSalary">每月實領薪資（€ / 月・可自行調整）</label>
+                    <input type="number" id="calcAlternanceSalary" value="1110" min="0" max="6000" step="10" />
+                  </div>
+                  <div>
+                    <label for="calcAlternanceMonths">領薪月數（個月）</label>
+                    <input type="number" id="calcAlternanceMonths" value="12" min="1" max="24" step="1" />
+                  </div>
+                </div>
+                <div class="preset-label">一鍵套用 2026 法國法定最低薪資（SMIC 稅前基準 €1,897.35/月）：</div>
+                <div class="preset-btns">
+                  <button type="button" class="preset-btn" data-salary="970">21–25歲 Y1 (53% SMIC ≈ €970)</button>
+                  <button type="button" class="preset-btn active" data-salary="1110">21–25歲 Y2 (61% SMIC ≈ €1,110)</button>
+                  <button type="button" class="preset-btn" data-salary="1695">26歲+ (100% SMIC ≈ €1,695)</button>
+                  <button type="button" class="preset-btn" data-salary="1500">法國一般最低薪資 SMIC 稅後 (≈ €1,500)</button>
+                  <button type="button" class="preset-btn" data-salary="1450">高商企業常見實領 (≈ €1,450)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <label>5. 台北 ↔ 法國來回機票預估（可自行調整金額與趟數）</label>
+              <div class="alternance-row" style="margin-bottom:0.45rem;">
+                <div>
+                  <label for="calcFlightTwd" style="font-size:0.76rem;color:var(--text-muted);display:block;margin-bottom:0.25rem;">單趟來回機票價格（NT$）</label>
+                  <input type="number" id="calcFlightTwd" value="36000" min="0" max="150000" step="500" />
+                </div>
+                <div>
+                  <label for="calcFlightTrips" style="font-size:0.76rem;color:var(--text-muted);display:block;margin-bottom:0.25rem;">兩年來回次數</label>
+                  <select id="calcFlightTrips">
+                    <option value="0">0 趟（不計機票）</option>
+                    <option value="1">1 趟來回</option>
+                    <option value="2" selected>2 趟來回（每年往返 1 次）</option>
+                    <option value="3">3 趟來回</option>
+                  </select>
+                </div>
+              </div>
+              <div class="preset-btns">
+                <button type="button" class="flight-preset-btn" data-flight="26000">轉機優惠 (約 NT$ 26,000)</button>
+                <button type="button" class="flight-preset-btn active" data-flight="36000">淡季直飛長榮/法航 (約 NT$ 36,000)</button>
+                <button type="button" class="flight-preset-btn" data-flight="46000">8–9月開學旺季直飛 (約 NT$ 46,000)</button>
+              </div>
+            </div>
+
+            <div class="calc-field calc-checks">
+              <label class="checkbox-label">
+                <input type="checkbox" id="calcCaf" />
+                <span><strong>納入法國 CAF 房屋補助（APL / ALS 房補）</strong>（每月約補助 €100–€250+）</span>
+              </label>
+              <div id="calcCafHint" class="alternance-hint"></div>
+
+              <div id="cafDetailPanel" class="alternance-panel hidden">
+                <div class="alternance-row" style="margin-bottom:0.4rem;">
+                  <div>
+                    <label for="calcCafMonthly">預估每月 CAF 補助（€ / 月）</label>
+                    <input type="number" id="calcCafMonthly" value="160" min="0" max="400" step="10" />
+                  </div>
+                  <div>
+                    <label for="calcCafMonths">實際領取月數（個月）</label>
+                    <input type="number" id="calcCafMonths" value="22" min="1" max="24" step="1" />
+                  </div>
+                </div>
+                <div style="font-size:0.74rem;color:var(--text-muted);">
+                  備註：CAF 通常自入住第 2 個月起算，兩年約領 22 個月；實際金額依房租、是否合租與個人條件於 caf.fr 試算為準。
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <div class="fx-label-row">
+                <label for="calcRate">6. 歐元即時匯率（1 EUR = ? TWD）</label>
+                <button type="button" class="btn-link" id="refreshFxBtn" style="padding:0;font-size:0.8rem;">↻ 重新抓取即時匯率</button>
+              </div>
+              <input type="number" id="calcRate" value="35.75" step="0.01" min="20" max="50" />
+              <div id="fxStatus" class="fx-status">正在取得當下最新歐元匯率…</div>
+            </div>
+          </div>
+
+          <div class="calc-output" id="calcOutput">
+            <!-- 由 app.js 動態渲染試算結果 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 年度申請時間軸 -->
+    <section id="timeline" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>法國高商年度申請與簽證時間軸</h2>
+            <p>以隔年 9 月入學為基準；無論選擇「Join a School in France 聯招」或各校官網獨立申請，建議提前 1 年啟動準備。</p>
+          </div>
+        </div>
+
+        <div class="timeline-grid" id="timelineGrid"></div>
+
+        <div class="alliance-box">
+          <h3>📌 認識「Join a School in France」（原 SAI 聯招）與留法簽證系統</h3>
+          <p>
+            只要具備<strong>非法國大學學士學位</strong>，即可透過單一系統、一份申請文件與約 €200–€250 的單筆申請費，同時申請五所頂尖高商的 MiM：
+            <strong>HEC Paris、ESCP Business School、emlyon business school、SKEMA Business School、Audencia Business School</strong>。
+            通過書審後只需參加<strong>一次統一面試</strong>，成績五校通用。常見四輪截止時間分布於每年 10 月至隔年 4 月（通常 Round 1 落於 10 月中、Round 2 落於 1 月初、Round 3 落於 2–3 月）。
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.85rem;">
+            <a href="https://www.joinaschoolinfrance.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Join a School in France 聯招官網 ↗</a>
+            <a href="https://etudesenfrance.diplomatie.gouv.fr/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Études en France 線上申請／簽證系統 ↗</a>
+            <a href="https://www.taiwan.campusfrance.org/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">法國教育中心 Campus France Taiwan ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部浮動比較列 -->
+  <div class="compare-bar hidden" id="compareBar" role="region" aria-label="已選擇比較之學校">
+    <div class="container compare-bar-inner">
+      <div class="compare-selected" id="compareSelectedChips"></div>
+      <div class="compare-bar-actions">
+        <button class="btn-link" id="clearCompareBtn" type="button">清除</button>
+        <button class="btn btn-primary btn-sm" id="openCompareBtn" type="button">開始並排比較</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 學校詳細資料 Modal -->
+  <div class="modal-backdrop hidden" id="schoolModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeSchoolModal" aria-label="關閉視窗">✕</button>
+      <div id="schoolModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 並排比較 Modal -->
+  <div class="modal-backdrop hidden" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-dialog modal-wide">
+      <button class="modal-close" id="closeCompareModal" aria-label="關閉比較視窗">✕</button>
+      <h2 id="compareModalTitle" style="margin-top:0;">法國高商並排比較表</h2>
+      <div id="compareModalBody" class="table-wrap"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>法國高商全攻略｜Grandes Écoles 彙整網站</strong>
+        <p>資料依據 2025/2026 學年度各校官網、Campus France、法國在台協會與 SIGEM 公開資訊整理，僅供留學規劃參考，實際門檻與學費請以各校最新公告為準。</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.taiwan.campusfrance.org/" target="_blank" rel="noopener noreferrer">法國教育中心 Campus France Taiwan</a>
+        <a href="https://www.joinaschoolinfrance.com/" target="_blank" rel="noopener noreferrer">Join a School in France 聯招官網</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
