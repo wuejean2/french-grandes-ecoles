@@ -110,7 +110,7 @@
         <div class="section-header">
           <div>
             <h2>法國高商總覽與條件篩選</h2>
-            <p>支援依 SIGEM 梯隊、法國城市/大區、GMAT 規定、申請管道與學費上限即時篩選，亦可切換「卡片 / 比較表格」檢視。</p>
+            <p>支援依 SIGEM 梯隊、法國城市/大區、GMAT 規定、申請管道與學費上限即時篩選，亦可查看各校開設校系、申請文件清單並切換「卡片 / 比較表格」檢視。</p>
           </div>
           <div class="view-switch" role="group" aria-label="檢視模式切換">
             <button class="view-btn active" data-view="cards" id="viewCardsBtn">卡片檢視</button>
@@ -123,7 +123,7 @@
           <div class="filter-row">
             <div class="filter-group filter-search">
               <label for="searchInput">關鍵字搜尋</label>
-              <input type="search" id="searchInput" placeholder="搜尋校名、城市、強項（如：金融、精品、航太、葡萄酒、里昂）" />
+              <input type="search" id="searchInput" placeholder="搜尋校名、校系/學程、文件、城市、強項（如：金融、精品、葡萄酒、AI、推薦信）" />
             </div>
 
             <div class="filter-group">
@@ -207,6 +207,8 @@
                 <th>SIGEM</th>
                 <th>學校名稱</th>
                 <th>主要校區（大區）</th>
+                <th>代表校系／熱門學程</th>
+                <th>申請必備文件</th>
                 <th>2 年 MiM 學費參考</th>
                 <th>校內宿舍</th>
                 <th>GMAT / GRE</th>
@@ -456,6 +458,12 @@
         </div>
 
         <div class="timeline-grid" id="timelineGrid"></div>
+
+        <div class="common-docs-section">
+          <h3 class="common-docs-title">📋 台灣學生留法申請：兩階段共通必備文件總檢核</h3>
+          <p class="common-docs-sub">各校細部規定請點擊上方任一學校卡片「查看校系、文件與獎學金」；以下為台灣申請者普遍皆須備妥的核心文件架構：</p>
+          <div class="common-docs-grid" id="commonDocsGrid"></div>
+        </div>
 
         <div class="alliance-box">
           <h3>📌 認識「Join a School in France」（原 SAI 聯招）與留法簽證系統</h3>
