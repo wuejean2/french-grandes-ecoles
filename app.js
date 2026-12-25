@@ -36,6 +36,51 @@
   const fmtEur = (num) => "€" + Math.round(num).toLocaleString("en-US");
   const fmtTwd = (num) => "NT$ " + Math.round(num).toLocaleString("en-US");
 
+  const DOC_STORAGE_KEY = "french_bs_doc_checks_v1";
+
+  function loadDocChecks() {
+    try {
+      const raw = window.localStorage.getItem(DOC_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_e) {
+      return {};
+    }
+  }
+
+  function saveDocChecks(map) {
+    try {
+      window.localStorage.setItem(DOC_STORAGE_KEY, JSON.stringify(map));
+    } catch (_e) {
+      // ignore storage quota / privacy mode errors
+    }
+  }
+
+  function getSchoolDocChecks(schoolId) {
+    const all = loadDocChecks();
+    return Array.isArray(all[schoolId]) ? all[schoolId] : [];
+  }
+
+  function toggleSchoolDocCheck(schoolId, idx, checked) {
+    const all = loadDocChecks();
+    const list = new Set(Array.isArray(all[schoolId]) ? all[schoolId] : []);
+    if (checked) list.add(idx);
+    else list.delete(idx);
+    all[schoolId] = Array.from(list);
+    saveDocChecks(all);
+    return all[schoolId];
+  }
+
+  function resetSchoolDocChecks(schoolId) {
+    const all = loadDocChecks();
+    delete all[schoolId];
+    saveDocChecks(all);
+  }
+
+  function getProgramHighlights(school, limit = 3) {
+    const allItems = (school.programs || []).flatMap((g) => g.items || []);
+    return allItems.slice(0, limit).map((p) => p.name);
+  }
+
   function schoolMatchesCity(school, cityId) {
     if (cityId === "all") return true;
     if (school.primaryCityId === cityId) return true;
@@ -74,7 +119,14 @@
           ...s.franceCampuses,
           ...s.globalCampuses,
           ...s.strengths,
-          ...s.scholarships
+          ...s.scholarships,
+          ...(s.programs || []).flatMap((g) => [
+            g.category,
+            ...(g.items || []).flatMap((p) => [p.name, p.zh, p.format])
+          ]),
+          s.documentChecklist?.summary || "",
+          s.documentChecklist?.portalNote || "",
+          ...(s.documentChecklist?.items || []).flatMap((d) => [d.item, d.required, d.detail])
         ]
           .join(" ")
           .toLowerCase();
@@ -152,7 +204,7 @@
           <button class="btn btn-outline btn-sm" id="emptyResetBtn" type="button">重設所有篩選條件</button>
         </div>
       `;
-      tableBody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:2rem;">沒有符合目前篩選條件的高商</td></tr>`;
+      tableBody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:2rem;">沒有符合目前篩選條件的高商</td></tr>`;
       const emptyBtn = document.getElementById("emptyResetBtn");
       if (emptyBtn) emptyBtn.addEventListener("click", resetFilters);
       return;
@@ -213,12 +265,23 @@
                   .join("")}
               </div>
 
+              <div class="card-extra-box">
+                <div class="card-extra-row">
+                  <span class="extra-label">🎓 代表校系</span>
+                  <span class="extra-val">${esc(getProgramHighlights(s, 3).join("・"))}</span>
+                </div>
+                <div class="card-extra-row">
+                  <span class="extra-label">📋 必備文件</span>
+                  <span class="extra-val">${esc(s.documentChecklist?.summary || s.admission.documents)}</span>
+                </div>
+              </div>
+
               <p class="card-summary">${esc(s.summary)}</p>
             </div>
 
             <div class="card-footer">
               <button class="btn btn-primary btn-sm open-detail-btn" data-id="${esc(s.id)}" type="button">
-                查看完整入學與獎學金
+                查看校系、文件與獎學金
               </button>
               <div style="display:flex;gap:0.55rem;align-items:center;">
                 <a href="${esc((s.applicationLinks && s.applicationLinks[0]?.url) || s.website)}" target="_blank" rel="noopener noreferrer" class="btn-link">
@@ -249,6 +312,21 @@
             <td>
               ${esc(city ? city.name : s.campusLabel)}<br />
               <span style="color:var(--text-muted);font-size:0.76rem;">${esc(city ? city.region : "")}</span>
+            </td>
+            <td style="min-width:190px;">
+              ${(s.programs || [])
+                .slice(0, 2)
+                .map(
+                  (grp) => `
+                  <div style="margin-bottom:0.25rem;">
+                    <span style="font-size:0.72rem;font-weight:700;color:var(--accent);">${esc(grp.category.split("（")[0])}：</span>
+                    <span style="font-size:0.78rem;">${esc((grp.items || []).slice(0, 2).map((i) => i.name).join("、"))}</span>
+                  </div>`
+                )
+                .join("")}
+            </td>
+            <td style="min-width:190px;font-size:0.8rem;">
+              ${esc(s.documentChecklist?.summary || s.admission.documents)}
             </td>
             <td>
               <strong>${fmtEur(s.tuition.mimTotalMin)}–${fmtEur(s.tuition.mimTotalMax)}</strong><br />
@@ -377,7 +455,75 @@
       </div>
 
       <div class="modal-section">
-        <h4>📝 入學申請資料（MiM / Grande École）</h4>
+        <h4>🎓 開設校系與熱門學程（MiM / MSc / MBA）</h4>
+        <div class="programs-container">
+          ${(s.programs || [])
+            .map(
+              (grp) => `
+            <div class="programs-group">
+              <div class="programs-group-title">${esc(grp.category)}</div>
+              <div class="program-list">
+                ${(grp.items || [])
+                  .map(
+                    (p) => `
+                  <div class="program-item">
+                    <div class="program-head">
+                      <strong>${esc(p.name)}</strong>
+                      <span class="program-format">${esc(p.format)}</span>
+                    </div>
+                    <div class="program-zh">${esc(p.zh)}</div>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="doc-section-header">
+          <h4>📋 申請需要準備的文件清單（可勾選追蹤）</h4>
+          <div class="doc-progress-wrap">
+            <span class="doc-progress-text" id="docProgressText"></span>
+            <button type="button" class="btn-link" id="resetDocChecksBtn" style="font-size:0.78rem;padding:0;">重設勾選</button>
+          </div>
+        </div>
+        ${
+          s.documentChecklist?.portalNote
+            ? `<div class="doc-portal-note">💡 <strong>送件提醒：</strong>${esc(s.documentChecklist.portalNote)}</div>`
+            : ""
+        }
+        <div class="doc-checklist" id="modalDocChecklist">
+          ${(s.documentChecklist?.items || [])
+            .map((d, idx) => {
+              const checkedIndices = getSchoolDocChecks(s.id);
+              const isChecked = checkedIndices.includes(idx);
+              const badgeCls = /必備|核心/.test(d.required)
+                ? "doc-badge-required"
+                : /初審|流程/.test(d.required)
+                  ? "doc-badge-process"
+                  : "doc-badge-optional";
+              return `
+                <label class="doc-item ${isChecked ? "is-checked" : ""}">
+                  <input type="checkbox" class="doc-check-input" data-idx="${idx}" ${isChecked ? "checked" : ""} />
+                  <div class="doc-item-body">
+                    <div class="doc-item-top">
+                      <strong>${esc(d.item)}</strong>
+                      <span class="doc-badge ${badgeCls}">${esc(d.required)}</span>
+                    </div>
+                    <div class="doc-item-detail">${esc(d.detail)}</div>
+                  </div>
+                </label>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4>📝 入學申請基本條件（MiM / Grande École）</h4>
         <dl class="modal-kv">
           <dt>申請管道</dt>
           <dd>
@@ -421,6 +567,40 @@
     `;
 
     modal.classList.remove("hidden");
+
+    const docItems = s.documentChecklist?.items || [];
+    const updateDocProgress = () => {
+      const checked = getSchoolDocChecks(s.id).filter((i) => i >= 0 && i < docItems.length);
+      const progressEl = document.getElementById("docProgressText");
+      if (progressEl) {
+        progressEl.textContent = `已備妥 ${checked.length} / ${docItems.length} 項`;
+      }
+    };
+    updateDocProgress();
+
+    document.querySelectorAll("#modalDocChecklist .doc-check-input").forEach((cb) => {
+      cb.addEventListener("change", (e) => {
+        const idx = Number(e.target.dataset.idx);
+        toggleSchoolDocCheck(s.id, idx, e.target.checked);
+        const label = e.target.closest(".doc-item");
+        if (label) label.classList.toggle("is-checked", e.target.checked);
+        updateDocProgress();
+      });
+    });
+
+    const resetDocBtn = document.getElementById("resetDocChecksBtn");
+    if (resetDocBtn) {
+      resetDocBtn.addEventListener("click", () => {
+        resetSchoolDocChecks(s.id);
+        document.querySelectorAll("#modalDocChecklist .doc-check-input").forEach((cb) => {
+          cb.checked = false;
+          const label = cb.closest(".doc-item");
+          if (label) label.classList.remove("is-checked");
+        });
+        updateDocProgress();
+      });
+    }
+
     document.getElementById("modalCalcBtn").addEventListener("click", () => {
       modal.classList.add("hidden");
       const calcSchool = document.getElementById("calcSchool");
@@ -460,6 +640,30 @@
       ` },
       { label: "GMAT / GRE", fn: (s) => `<strong>${esc(s.admission.gmatRequired)}</strong><br><small style="color:var(--text-muted);">${esc(s.admission.gmatDetail)}</small>` },
       { label: "英文門檻", fn: (s) => esc(s.admission.englishDetail) },
+      {
+        label: "開設校系與熱門學程",
+        fn: (s) =>
+          (s.programs || [])
+            .map(
+              (g) => `
+              <div style="margin-bottom:0.45rem;">
+                <div style="font-size:0.75rem;font-weight:700;color:var(--accent);">${esc(g.category)}</div>
+                <ul style="margin:0.15rem 0 0;padding-left:1rem;font-size:0.8rem;">
+                  ${(g.items || []).map((p) => `<li><strong>${esc(p.name)}</strong> <span style="color:var(--text-muted);">(${esc(p.format)})</span></li>`).join("")}
+                </ul>
+              </div>`
+            )
+            .join("")
+      },
+      {
+        label: "申請必備文件清單",
+        fn: (s) => `
+          <div style="font-size:0.78rem;color:var(--navy);margin-bottom:0.35rem;">${esc(s.documentChecklist?.portalNote || "")}</div>
+          <ul style="margin:0;padding-left:1.05rem;font-size:0.8rem;">
+            ${(s.documentChecklist?.items || []).map((d) => `<li><strong>${esc(d.item)}</strong>（${esc(d.required)}）</li>`).join("")}
+          </ul>
+        `
+      },
       { label: "學徒制 Alternance", fn: (s) => esc(s.tuition.alternance) },
       { label: "主要獎學金", fn: (s) => `<ul style="margin:0;padding-left:1.1rem;">${s.scholarships.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` }
     ];
@@ -1121,6 +1325,25 @@
       `
       )
       .join("");
+
+    const commonDocsEl = document.getElementById("commonDocsGrid");
+    if (commonDocsEl && data.commonDocumentsGuide) {
+      commonDocsEl.innerHTML = data.commonDocumentsGuide
+        .map(
+          (phase) => `
+          <article class="common-doc-card">
+            <div class="common-doc-head">
+              <h4>${esc(phase.phase)}</h4>
+              <span class="common-doc-badge">${esc(phase.badge)}</span>
+            </div>
+            <ul class="common-doc-list">
+              ${phase.items.map((item) => `<li>${esc(item)}</li>`).join("")}
+            </ul>
+          </article>
+        `
+        )
+        .join("");
+    }
   }
 
   // Sync school-specific waiver options & alternance support hint
