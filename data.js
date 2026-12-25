@@ -339,6 +339,45 @@ window.FRENCH_BS_DATA = {
         { label: "Join a School in France 聯招系統", url: "https://www.joinaschoolinfrance.com/" },
         { label: "HEC MiM 官方招生與申請頁", url: "https://www.hec.edu/en/master-programmes/master-management-mim" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master in Management (Grande École)", zh: "管理碩士（M1 基礎核心 + Gap Year 實習 + M2 逾 20 種主修軌道）", format: "2 年全職（可選 3 年）" },
+            { name: "CEMS MIM & 頂尖雙聯軌道", zh: "CEMS 國際管理碩士或 MIT、Yale、清華、LSE 等合作雙學位", format: "2 年" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc in International Finance (MIF)", zh: "國際金融碩士（FT 全球常年 Top 3，投行/私募首選）", format: "10 個月" },
+            { name: "MSc Data Science & AI for Business", zh: "商業數據科學與人工智慧（與巴黎綜合理工學院 X 合辦）", format: "2 年" },
+            { name: "MSc in Strategic Management", zh: "策略管理碩士（管顧領域極具優勢）", format: "10 個月" },
+            { name: "MSc in Marketing", zh: "國際行銷與精品品牌管理碩士", format: "10 個月" },
+            { name: "MSc in Sustainability & Social Innovation", zh: "永續發展與社會創新碩士", format: "10 個月" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "HEC Paris MBA", zh: "企業管理碩士（平均 5–6 年全職工作經驗）", format: "16 個月全職" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機短文 Essays、2 封推薦信、全期英文成績單、GMAT/GRE、IELTS/TOEFL、護照、聯招面試",
+        portalNote: "MiM 可透過 Join a School in France 聯招繳交單一份英語或法語申請文件（五校共用）；若官網單獨申請特定 MSc 或雙聯項目，則依 HEC 官網專案系統要求繳交專屬 Essays。",
+        items: [
+          { item: "個人英文履歷 (CV / Résumé)", required: "必備", detail: "1 頁英文履歷，重點呈現學業成績、實習表現、社團領導力與國際經歷" },
+          { item: "動機問答 / 申請短文 (Motivation Essays)", required: "必備", detail: "聯招系統內建簡短問答（約 500 字元/題）；官網單申 MSc 則須填寫專屬長文 Essays" },
+          { item: "2 封推薦信 (Letters of Recommendation)", required: "必備", detail: "由推薦人透過系統線上填寫或上傳（建議 1 封大學教授＋1 封實習主管）" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "全學期英文版成績單＋學士畢業證書（應屆生附英文版在學證明；非英法文須附官方翻譯）" },
+          { item: "GMAT / GRE / TAGE MAGE 成績單", required: "必備", detail: "MiM 與多數 MSc 強制要求截止日前有效正式成績（Top 校具競爭力基準約 GMAT 700+ 傳統制）" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "IELTS 7.0+ 或 TOEFL iBT 100+（符合全英語學位豁免資格者須檢附證明）" },
+          { item: "有效護照影本與數位證件照", required: "必備", detail: "護照個人資料頁清晰 PDF 掃描檔＋白底數位大頭照" },
+          { item: "面試評核 (Admissions Interview)", required: "初審通過後", detail: "聯招為 25–30 分鐘五校統一線上面試；直申 MSc 則由 HEC 教授／校友進行" }
+        ]
+      },
       website: "https://www.hec.edu"
     },
     {
@@ -399,6 +438,46 @@ window.FRENCH_BS_DATA = {
         { label: "ESSEC Candidate Portal 線上申請系統", url: "https://candidate.essec.edu/" },
         { label: "ESSEC 官網招生首頁", url: "https://www.essec.edu" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master in Management (Grande École)", zh: "管理碩士（Flexible 彈性軌 2–3 年 / Intensive 1 年密集軌，可跨巴黎、新加坡與摩洛哥校區）", format: "1–3 年彈性" },
+            { name: "ESSEC-LVMH / 奢侈品專精軌道", zh: "校內極具代表性的 LVMH 合作精品管理講座與實戰軌道", format: "MiM 內含專精" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc in Finance (MiF)", zh: "金融碩士（Cergy 與新加坡校區可選，涵蓋財金工程與企業金融）", format: "1–2 年" },
+            { name: "MSc in Data Sciences & Business Analytics (DSBA)", zh: "數據科學與商業分析（與 CentraleSupélec 頂尖工程學院合辦）", format: "1–2 年" },
+            { name: "MSc in Marketing Management & Digital (MMD)", zh: "數位與行銷管理碩士（含奢侈品行銷重點軌道）", format: "1–2 年" },
+            { name: "MSc in Hospitality Management (IMHI)", zh: "國際飯店與奢華款待業管理碩士", format: "1–2 年" },
+            { name: "MSc in Sustainability Transformation", zh: "永續轉型管理碩士", format: "1–2 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "ESSEC Global MBA", zh: "全球企業管理碩士（含奢侈品品牌管理與策略主修，需 3+ 年工作經驗）", format: "12 個月全職" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "1 頁 CV、申請 Essays、2 封推薦信、歷年成績單、GMAT/GRE、IELTS/TOEFL、護照、結構化面試",
+        portalNote: "ESSEC 不參與 Join a School 聯招，採 ESSEC Candidate Portal 固定輪次（Fixed Rounds）獨立申請，所有文件須以 PDF 格式上傳。",
+        items: [
+          { item: "1 頁個人英文履歷 (CV)", required: "必備", detail: "精簡 1 頁標準商管履歷，突顯學業、實習與國際活動經驗" },
+          { item: "ESSEC 專屬申請短文 (Motivation Essays)", required: "必備", detail: "線上申請表須回答職涯目標、選擇 ESSEC 彈性學制動機與個人特質等短文題" },
+          { item: "2 封推薦信 (References)", required: "必備", detail: "於系統登記 2 位推薦人線上填答與上傳（建議至少 1 封學術教授＋1 封實習主管）" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "英文或法文版正式成績單與學士畢業證書（應屆生附英文版預計畢業／在學證明）" },
+          { item: "GMAT / GRE / TAGE MAGE 成績單", required: "MiM 必備", detail: "MiM 強制提交（建議 GMAT 傳統制 670+）；部分 MSc 如 DSBA/MiF 亦強烈建議高量化分數" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "IELTS 6.5+、TOEFL iBT 90–95+、TOEIC 850+ 或 Cambridge 175+（3 年以上全英學位可豁免）" },
+          { item: "全職工作經驗證明", required: "視軌道", detail: "僅申請 MiM 1 年 Intensive Track 須附滿 12 個月全職工作證明；一般 Flexible Track 應屆生免附" },
+          { item: "護照資料頁與數位證件照", required: "必備", detail: "有效護照影本與標準個人大頭照" },
+          { item: "招生委員會結構化面試", required: "初審通過後", detail: "書審通過後受邀進行線上或實體面試（著重自由選課規劃與對該校之了解）" }
+        ]
+      },
       website: "https://www.essec.edu"
     },
     {
@@ -459,6 +538,44 @@ window.FRENCH_BS_DATA = {
         { label: "Join a School in France 聯招系統", url: "https://www.joinaschoolinfrance.com/" },
         { label: "ESCP MiM 官方申請頁", url: "https://escp.eu/programme/master-in-management-mim/apply" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master in Management (MiM)", zh: "管理碩士（巴黎、倫敦、柏林、馬德里、杜林五大自有校區輪讀，可取得多國學位或 CEMS）", format: "2 年（可含 Gap Year）" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc in Luxury Management", zh: "奢侈品管理碩士（巴黎／杜林校區，含精品實務顧問專案）", format: "15 個月" },
+            { name: "MSc in Big Data & Business Analytics", zh: "大數據與商業分析碩士（巴黎／柏林校區）", format: "15 個月" },
+            { name: "MSc in Marketing & Digital Media", zh: "行銷與數位媒體碩士（馬德里／倫敦校區）", format: "15 個月" },
+            { name: "MSc in International Sustainability Management", zh: "國際永續管理碩士（柏林／巴黎校區）", format: "15 個月" },
+            { name: "MS in Finance", zh: "金融專業碩士（巴黎／倫敦金融重鎮）", format: "1 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "MBA in International Management", zh: "國際管理 MBA（跨兩個歐洲校區就讀，需 3+ 年全職工作經驗）", format: "10 個月全職" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機短文、2 封推薦信、英文成績單與學歷證明、GMAT/GRE、英語檢定、護照、面試",
+        portalNote: "申請 MiM 可走 Join a School in France 聯招或官網直申；若欲於多校區選讀非全英語（如法語／德語／西語／義語）授課軌道，須另附對應歐語 B2 證明。",
+        items: [
+          { item: "個人英文履歷 (CV)", required: "必備", detail: "突顯跨國背景、外語能力、實習成果與國際視野" },
+          { item: "動機短文 / 個人陳述 (Motivation Essays)", required: "必備", detail: "聯招使用五校統一短答題；官網直申須說明多校區跨文化職涯目標" },
+          { item: "2 封推薦信 (Letters of Recommendation)", required: "必備", detail: "聯招固定 2 封（教授／主管）；直申 MSc 通常需提供 2 位推薦人資訊或推薦信" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "英文或法文版正式成績單＋學士畢業證書（在學生附在學證明）" },
+          { item: "GMAT / GRE / TAGE MAGE 成績單", required: "MiM 必備", detail: "MiM 強制提交（建議 GMAT 傳統制 650+）；部分 MSc 項目非強制或可採校內測驗" },
+          { item: "英語能力檢定（及其他歐洲語言證明）", required: "必備", detail: "IELTS 6.5+ 或 TOEFL iBT 90+；選讀當地語言軌道須附對應語言檢定" },
+          { item: "有效護照影本與證件照", required: "必備", detail: "護照資料頁掃描 PDF 與數位證件照" },
+          { item: "線上面試評核", required: "初審通過後", detail: "聯招為統一面試；官網直申由各校區教授／校友線上視訊面試" }
+        ]
+      },
       website: "https://www.escp.eu"
     },
     {
@@ -518,6 +635,46 @@ window.FRENCH_BS_DATA = {
       applicationLinks: [
         { label: "EDHEC MiM 線上申請入口", url: "https://www.edhec.edu/en/master-management/apply-online-master" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "MiM – Financial Economics Track (FE)", zh: "管理碩士－金融經濟軌道（南法尼斯校區，全歐頂尖金融資源）", format: "2 年（含實習 Gap Year 3 年）" },
+            { name: "MiM – Business Management Track (BM)", zh: "管理碩士－商業管理軌道（里爾主校區，含策略、行銷、永續）", format: "2 年（含實習 Gap Year 3 年）" },
+            { name: "MiM – Data Science & AI for Business", zh: "管理碩士－數據科學與 AI 商業軌道（里爾／巴黎）", format: "2 年（含 Gap Year 3 年）" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc in Finance", zh: "金融碩士（FT 全球常年排名前 5，尼斯校區）", format: "1 年（亦有 2 年國際軌）" },
+            { name: "MSc in Corporate Finance & Banking", zh: "企業金融與銀行實務碩士（尼斯校區）", format: "1 年" },
+            { name: "MSc in Financial Engineering", zh: "財務工程碩士（尼斯校區）", format: "1 年" },
+            { name: "MSc in Data Analytics & Artificial Intelligence", zh: "數據分析與 AI 碩士（里爾校區）", format: "1 年" },
+            { name: "MSc in Marketing Analytics / Luxury & Fashion", zh: "行銷分析／精品與時尚管理碩士（里爾校區）", format: "1 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "EDHEC Global MBA", zh: "全球企業管理碩士（尼斯校區，平均 6+ 年工作經驗）", format: "10 個月全職" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機信、2 封推薦信、英文成績單、GMAT/GRE（或 CFA L2）、IELTS/TOEFL、Kira 錄影面試",
+        portalNote: "採官網滾動式審查（Rolling Admissions）；申請一經送出即會觸發 Kira Talent 線上錄影面試，優異分數可自動進入獎學金減免審核。",
+        items: [
+          { item: "個人英文履歷 (CV)", required: "必備", detail: "呈現學業成果、實習/金融經歷與量化工具能力" },
+          { item: "動機信 (Motivation Letter)", required: "必備", detail: "清楚說明申請軌道（如 FE 金融軌或 BM 商管軌）之動機與職涯規劃" },
+          { item: "2 封推薦信 (Letters of Recommendation)", required: "必備", detail: "由系統邀請推薦人線上提交 2 封推薦函" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "3 年制以上學士學位證書（應屆生附在學證明）與全學期英文成績單" },
+          { item: "GMAT / GRE / TAGE MAGE 成績單", required: "核心必備", detail: "MiM 與多數 MSc 須繳交（金融軌申請人若有 CFA Level II 通過證明亦可替代部分條件）" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "TOEFL iBT 92+、IELTS 6.5+、TOEIC 850+ 或 Cambridge 175+（全英授課學位可申請豁免）" },
+          { item: "有效護照影本", required: "必備", detail: "效期內護照個人資料頁掃描 PDF" },
+          { item: "Kira Talent 線上錄影面試", required: "必備流程", detail: "送件後須於系統完成非同步預錄英語面試（高潛力申請者或另邀真人面談）" }
+        ]
+      },
       website: "https://www.edhec.edu"
     },
     {
@@ -578,6 +735,44 @@ window.FRENCH_BS_DATA = {
         { label: "Join a School in France 聯招系統", url: "https://www.joinaschoolinfrance.com/" },
         { label: "emlyon MiM 官網申請頁", url: "https://em-lyon.com/en/master-in-management" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master in Management – Grande École (MiM)", zh: "管理碩士（Early Makers 創業與實作精神，里昂全新市中心校區／巴黎）", format: "2 年（可延長至 3 年）" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc in Luxury Management & Marketing", zh: "奢侈品管理與行銷碩士（含巴黎／倫敦／上海或紐約國際沉浸模組）", format: "18 個月" },
+            { name: "MSc in Finance", zh: "金融碩士（企業金融與資本市場）", format: "18 個月" },
+            { name: "MSc in Digital Marketing & Data Analytics", zh: "數位行銷與數據分析碩士", format: "18 個月" },
+            { name: "MSc in International Hospitality Management", zh: "國際飯店管理碩士（與保羅博古斯學院 Institut Lyfe 合辦）", format: "18 個月" },
+            { name: "MSc in Sports Industry Management", zh: "運動產業管理碩士（里昂／巴黎／法國運動產業資源）", format: "18 個月" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "International MBA", zh: "國際企業管理碩士（里昂校區，需 3+ 年全職工作經驗）", format: "11 個月全職" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、申請問答短文、推薦信、成績單與學歷證明、GMAT/GRE（聯招必交）、英語檢定、數位測驗／面試",
+        portalNote: "MiM 可透過 Join a School in France 聯招或官網直申；走官網直申 MSc 時，系統通常內含線上邏輯測驗與非同步情境數位面試（Digital Tests）。",
+        items: [
+          { item: "個人英文履歷 (CV)", required: "必備", detail: "強調創業實作（Early Makers）、專案領導、實習與國際經歷" },
+          { item: "線上動機問答 / 申請短文", required: "必備", detail: "聯招走五校統一短答；官網直申需填寫對創新與職涯目標之短文" },
+          { item: "推薦信 (Letters of Recommendation)", required: "必備", detail: "聯招固定 2 封；官網直申通常需 1–2 封推薦信或推薦人聯絡資料" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "英文或法文版正式成績單＋學士學位證書（在學生附在學證明）" },
+          { item: "GMAT / GRE / TAGE MAGE 成績單", required: "MiM 聯招必備", detail: "聯招申請 MiM 強制提交；官網直申特定 MSc 為選交或由校內測驗評估" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "IELTS 6.5+ 或 TOEFL iBT 90+（全英文學士學位可依規範豁免）" },
+          { item: "有效護照影本與數位證件照", required: "必備", detail: "清晰護照個人資料頁與大頭照" },
+          { item: "線上數位測驗與面試評核", required: "必備流程", detail: "聯招為統一線上面試；官網直申須完成校方線上認知測驗與錄影面試" }
+        ]
+      },
       website: "https://em-lyon.com"
     },
     {
@@ -637,6 +832,44 @@ window.FRENCH_BS_DATA = {
         { label: "Join a School in France 聯招系統", url: "https://www.joinaschoolinfrance.com/" },
         { label: "SKEMA MiM 官方招生與申請", url: "https://www.skema.edu/programmes/grande-ecole-master-in-management" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Grande École / Master in Management (MiM)", zh: "管理碩士（可於法國、美國羅利、中國蘇州、巴西、南非全球校區跨洲輪讀）", format: "2 年（可含實習 Gap Year）" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc in Financial Markets & Investments (FMI)", zh: "金融市場與投資碩士（全球前段班，巴黎／索菲亞／美國羅利可選）", format: "1 年或 2 年" },
+            { name: "MSc in Artificial Intelligence for Business", zh: "商業人工智慧碩士（索菲亞科技園／巴黎）", format: "1 年或 2 年" },
+            { name: "MSc in Luxury and Fashion Management", zh: "奢侈品與時尚管理碩士（索菲亞／巴黎）", format: "1 年或 2 年" },
+            { name: "MSc in Global Supply Chain Management & Procurement", zh: "全球供應鏈與採購管理碩士", format: "1 年或 2 年" },
+            { name: "MSc in International Business", zh: "國際商務碩士（可選擇美國、中國、法國等多校區）", format: "1 年或 2 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "SKEMA Global Executive MBA", zh: "高階主管企業管理碩士（資深在職管理人員）", format: "模組制" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機說明、推薦信、成績單與學歷證明、GMAT/GRE（PGE 必備）、英語檢定、護照、面試",
+        portalNote: "MiM 可走 Join a School in France 聯招或官網直申。注意：直申 1 年制 MSc 通常需具備 4 年制學士（240 ECTS，台灣多數大學符合）；3 年制學士則申請 2 年制 MSc。",
+        items: [
+          { item: "個人英文履歷 (CV)", required: "必備", detail: "詳列教育背景、實習工作經驗、國際交換與社團成就" },
+          { item: "動機信 / 申請短文 (Motivation Letter / Essays)", required: "必備", detail: "聯招為系統短答；直申須附動機說明闡述目標校區與職涯連結" },
+          { item: "推薦信 (Letters of Recommendation)", required: "必備", detail: "聯招固定 2 封；官網直申通常需提供 1–2 封推薦信或推薦人資訊" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "英文正式成績單＋學士學位證書（應屆生附英文版在學證明）" },
+          { item: "GMAT / GRE / TAGE MAGE 成績單", required: "PGE 必備", detail: "PGE/MiM 強制提交（建議 GMAT 600+）；部分 MSc 項目非強制但有助於金融軌與獎學金" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "IELTS 6.5+、TOEFL iBT 85–90+ 或 TOEIC（2 年以上全英授課學位可豁免）" },
+          { item: "有效護照影本", required: "必備", detail: "效期內護照個人資料頁掃描 PDF" },
+          { item: "線上招生面試", required: "初審通過後", detail: "聯招為五校統一線上面試；直申由 SKEMA 招生委員進行約 30 分鐘視訊面試" }
+        ]
+      },
       website: "https://www.skema.edu"
     },
     {
@@ -696,6 +929,44 @@ window.FRENCH_BS_DATA = {
         { label: "NEOMA Apply 線上申請系統", url: "https://apply.neoma-bs.fr/" },
         { label: "NEOMA MiM 官方簡章", url: "https://neoma-bs.com/programmes/master-in-management-grande-ecole/" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master in Management (Grande École)", zh: "管理碩士（漢斯／魯昂校區，130+ 國際雙聯與豐富早鳥／優秀獎學金）", format: "2 年（M1+M2）" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc in Supply Chain Management", zh: "供應鏈管理碩士（魯昂校區，全球知名優勢領域）", format: "15 個月／2 年" },
+            { name: "MSc in Corporate Finance / Financial Markets", zh: "企業金融與金融市場碩士（CFA 課程合作夥伴）", format: "15 個月／2 年" },
+            { name: "MSc in Luxury Management & Innovation", zh: "奢侈品管理與創新碩士（漢斯／巴黎）", format: "15 個月／2 年" },
+            { name: "MSc in Data Analytics & Digital Business", zh: "數據分析與數位商業碩士", format: "15 個月／2 年" },
+            { name: "MSc in International Marketing & Brand Management", zh: "國際行銷與品牌管理碩士", format: "15 個月／2 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "NEOMA Global Executive MBA", zh: "全球高階企管碩士（漢斯／巴黎校區）", format: "15–18 個月" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、申請表動機問答、成績單、學歷證明、英語檢定（或全英 MOI）、護照、GMAT/推薦信（建議）、面試",
+        portalNote: "採 NEOMA Apply 官網滾動式獨立申請；若大學為全英文授課且具學校開立之 MOI 證明，可替代 IELTS/TOEFL；早輪送件享最高 €3,500 Early Bird 減免。",
+        items: [
+          { item: "個人英文／法文履歷 (CV)", required: "必備", detail: "詳列教育背景、實習與社團領導經驗" },
+          { item: "線上動機問答 (Motivation Questions)", required: "必備", detail: "於申請表內直接回答申請該校系動機、個人亮點與職涯計畫" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "英文版（或經認證譯本）完整大學成績單與學士畢業證書／預計畢業證明" },
+          { item: "英語能力檢定證明", required: "必備", detail: "IELTS 6.0+、TOEFL iBT 83+、Duolingo 105+ 或原校開立之全英授課證明 (MOI)" },
+          { item: "有效護照影本", required: "必備", detail: "護照個人資料頁 PDF 掃描檔" },
+          { item: "GMAT / GRE / TAGE MAGE 成績單", required: "建議加分", detail: "英文軌非強制必交，但高分有助於 MiM / 金融 MSc 審查與 Excellence 獎學金" },
+          { item: "推薦信 (Letters of Recommendation)", required: "建議／視項目", detail: "部分 MSc 或獎學金申請建議附上 1–2 封教授或實習主管推薦信" },
+          { item: "線上錄影或視訊面試", required: "初審通過後", detail: "通過資格審查後受邀完成非同步錄影面試或即時線上面談" }
+        ]
+      },
       website: "https://neoma-bs.com"
     },
     {
@@ -756,6 +1027,44 @@ window.FRENCH_BS_DATA = {
         { label: "Audencia 線上申請系統", url: "https://apply.audencia.com/" },
         { label: "Audencia MiM 招生頁", url: "https://www.audencia.com/en/programmes/master-in-management-grande-ecole" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master in Management – Grande École (MiM)", zh: "管理碩士（南特主校區，主打 CSR 永續轉型、多領域雙聯與工管跨界）", format: "2 年（可含 Gap Year）" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc in Supply Chain & Purchasing Management", zh: "供應鏈與採購管理碩士（全法知名採購強項）", format: "1 年或 2 年" },
+            { name: "MSc in Finance / Financial Markets & Sustainable Investments", zh: "金融與永續投資碩士", format: "1 年或 2 年" },
+            { name: "MSc in Cultural & Arts Management", zh: "文化與藝術管理碩士（南特／巴黎文化產業王牌）", format: "1 年或 2 年" },
+            { name: "MSc in Sustainable Luxury Management", zh: "永續精品管理碩士", format: "1 年或 2 年" },
+            { name: "MSc in Food & Agribusiness Management (FAM)", zh: "食品與農企管理碩士（全法少見農業食品商管名系）", format: "1 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "Full-Time MBA in Responsible Management", zh: "責任與永續管理 MBA（南特校區，需 3+ 年工作經驗）", format: "12 個月全職" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機信、推薦信、成績單與學歷證明、英語檢定（接受 Duolingo）、護照；直申免 GMAT、聯招必交",
+        portalNote: "可二選一：走 Join a School in France 聯招（須附 GMAT/GRE 與 2 封推薦信）；或走 Audencia 官網直申（GMAT 為選交加分項，且接受 Duolingo 100+）。",
+        items: [
+          { item: "個人英文履歷 (CV)", required: "必備", detail: "1–2 頁英文履歷，突顯學業、實習與永續／社會參與經歷" },
+          { item: "動機信 / 個人申請短文", required: "必備", detail: "直申須附動機信說明職涯目標；聯招走五校統一短答題" },
+          { item: "推薦信 (Letters of Recommendation)", required: "必備", detail: "聯招固定 2 封；官網直申通常需 1–2 封推薦信或推薦人聯絡資訊" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "英文版全學期成績單與學士學位證書（應屆生附英文在學證明）" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "IELTS 6.0+、TOEFL iBT 84+、TOEIC 655+ 或 Duolingo 100+（全英學位可豁免）" },
+          { item: "GMAT / GRE / TAGE MAGE 成績單", required: "聯招必備／直申選交", detail: "透過聯招申請必須提交；透過 Audencia 官網直申則非強制" },
+          { item: "有效護照影本", required: "必備", detail: "效期內護照個人資料頁 PDF 檔" },
+          { item: "線上面試評核", required: "初審通過後", detail: "聯招走五校統一線上面試；直申為約 20–30 分鐘英文視訊面試" }
+        ]
+      },
       website: "https://www.audencia.com"
     },
     {
@@ -815,6 +1124,44 @@ window.FRENCH_BS_DATA = {
         { label: "GEM 線上申請系統", url: "https://candidature.grenoble-em.com/" },
         { label: "GEM MiM 官方招生頁", url: "https://www.grenoble-em.com/en/programmes/master-management-grande-ecole" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master in Management – Grande École", zh: "管理碩士（格勒諾布爾／巴黎校區，70+ 專攻選項與豐富科技管理雙聯）", format: "2 年（可含 Gap Year）" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc Management in International Business (MIB)", zh: "國際商務管理碩士（GEM 歷史最悠久之英語旗艦 MSc）", format: "1 年或 2 年" },
+            { name: "MSc Innovation, Strategy & Entrepreneurship", zh: "創新、策略與創業碩士（深科技與新創育成核心）", format: "1 年或 2 年" },
+            { name: "MSc Finance / Banking & Fintech", zh: "金融／銀行與金融科技碩士", format: "1 年或 2 年" },
+            { name: "MSc Business Intelligence / Data Analytics", zh: "商業智慧與數據分析碩士", format: "1 年或 2 年" },
+            { name: "MSc Fashion, Design & Luxury Management", zh: "時尚、設計與精品管理碩士", format: "1 年或 2 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "GEM MBA / Executive MBA", zh: "企業管理碩士／高階主管專班（聚焦科技轉型與領導力）", format: "1–2 年" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機問答、2 封推薦信、成績單與學位證明、英語檢定（含 Duolingo）、護照、GMAT（選交）、線上面試",
+        portalNote: "採 GEM 官網獨立申請系統；所有非英文或法文之成績單與畢業證書皆須附經認證之英文或法文翻譯本。",
+        items: [
+          { item: "個人英文履歷 (CV)", required: "必備", detail: "詳列教育背景、實習、理工／科技專案與國際經歷" },
+          { item: "動機問答 (Application Essays)", required: "必備", detail: "於申請系統填答選擇 GEM、科技創新管理與未來職涯規劃之問答題" },
+          { item: "2 封推薦信 (References)", required: "必備", detail: "提供學術教授或企業主管推薦信（部分 MSc 項目透過線上系統填報推薦人）" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "歷年英文正式成績單與學士畢業證書（應屆生附英文版在學證明與預計畢業日期）" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "IELTS 6.0+、TOEFL iBT 80+ 或 Duolingo 100+（全英文學士可申請豁免）" },
+          { item: "GMAT / GRE / CAT 成績單", required: "建議加分", detail: "非強制門檻，但提交良好成績有助於 MiM/Finance 錄取與評核 Merit 獎學金" },
+          { item: "有效護照影本", required: "必備", detail: "護照個人資料頁清晰掃描檔" },
+          { item: "線上結構化面試", required: "初審通過後", detail: "書審通過後進行視訊面試，重點了解商業動機與跨文化適應力" }
+        ]
+      },
       website: "https://www.grenoble-em.com"
     },
     {
@@ -873,6 +1220,45 @@ window.FRENCH_BS_DATA = {
       applicationLinks: [
         { label: "KEDGE 國際生申請入口", url: "https://student.kedge.edu/" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master in Management – Grande École", zh: "管理碩士（波爾多／馬賽／巴黎校區，彈性 1 年 Short Track 或 2 年完整軌）", format: "1–2 年（可含 Gap Year）" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc ISLI – Global Supply Chain Management", zh: "ISLI 全球供應鏈管理碩士（全法數一數二的供應鏈旗艦名系，波爾多）", format: "1 年或 2 年" },
+            { name: "MSc MAI – Purchasing & Innovation Management", zh: "MAI 國際採購與創新管理碩士（波爾多）", format: "1 年或 2 年" },
+            { name: "MSc Wine & Spirits Management (MVS)", zh: "葡萄酒與烈酒管理碩士（波爾多葡萄酒學院王牌項目）", format: "1 年或 2 年" },
+            { name: "MSc Arts & Creative Industries Management", zh: "藝術與創意產業管理碩士（巴黎校區）", format: "1 年或 2 年" },
+            { name: "MSc Corporate Finance / Sustainable Finance", zh: "企業金融／永續金融碩士（馬賽／波爾多）", format: "1 年或 2 年" },
+            { name: "MSc Digital Marketing & Sales", zh: "數位行銷與銷售管理碩士（馬賽）", format: "1 年或 2 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "KEDGE Global MBA", zh: "全球企業管理碩士（馬賽／波爾多／上海合作據點，需 3+ 年經驗）", format: "在職／高階" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機信、至少 1 封推薦信、成績單與學歷證明、英語檢定、護照、30 分鐘線上面試",
+        portalNote: "透過 KEDGE 國際生入口（Join KEDGE）單一系統申請；台灣 4 年制大學學士可申請 1 年 Short Track MSc 或 2 年制 MiM。",
+        items: [
+          { item: "個人英文履歷 (CV)", required: "必備", detail: "標註教育背景、供應鏈／商管實習經驗與社團活動" },
+          { item: "動機信 (Motivation Letter)", required: "必備", detail: "清楚說明申請專攻（如 ISLI 供應鏈或葡萄酒管理）的原因與職涯規劃" },
+          { item: "推薦信 (Letter of Recommendation)", required: "必備", detail: "至少 1 封學術教授或實習主管推薦信" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "英文正式成績單與學士學位證書（在學生附在學證明與最新學期成績）" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "IELTS 6.0+、TOEFL iBT 79–80+、TOEIC 785+ 或 Duolingo 105+" },
+          { item: "GMAT / GRE / TAGE MAGE 成績單", required: "建議／選交", detail: "部分項目非強制，但提交有助於補強量化能力與獎學金申請" },
+          { item: "有效護照影本", required: "必備", detail: "護照個人資料頁 PDF 檔" },
+          { item: "30 分鐘線上面試", required: "必備流程", detail: "文件初審通過後安排約 30 分鐘線上視訊面試" }
+        ]
+      },
       website: "https://student.kedge.edu"
     },
     {
@@ -932,6 +1318,43 @@ window.FRENCH_BS_DATA = {
         { label: "TBS 線上申請系統", url: "https://apply.tbs-education.fr/" },
         { label: "TBS MiM 官方招生頁", url: "https://www.tbs-education.com/program/master-in-management/" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master in Management (Grande École)", zh: "管理碩士（圖盧茲／巴黎／巴塞隆納校區，含 20+ 雙學位與航太／數據主修）", format: "2 年（可含 Gap Year）" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc Aerospace Management", zh: "航空航太管理碩士（依託 Airbus 圖盧茲聚落之全球獨家強項）", format: "1 年或 2 年" },
+            { name: "MSc Data Science & Artificial Intelligence", zh: "數據科學與人工智慧碩士（圖盧茲校區）", format: "1 年或 2 年" },
+            { name: "MSc Digital Marketing & Analytics", zh: "數位行銷與分析碩士（圖盧茲／巴塞隆納）", format: "1 年或 2 年" },
+            { name: "MSc Finance / Sustainable Financial Management", zh: "金融與永續財務管理碩士", format: "1 年或 2 年" },
+            { name: "MSc Luxury & Fashion Management", zh: "奢侈品與時尚管理碩士（巴黎／巴塞隆納）", format: "1 年或 2 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "Aerospace MBA", zh: "航空航太管理 MBA（全球少見專為航空產業打造之高階 MBA）", format: "1 年全日制／模組" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機信、大學成績單、高中畢業證書、英語檢定（或 TBS 免費內測）、護照、線上錄影面試",
+        portalNote: "TBS 特別提醒：標準 MiM 國際軌通常有年齡上限（入學時 27–28 歲以下），且文件常要求同時上傳「高中畢業證書」以完成學制驗證；無外部英檢者可申請 TBS 免費線上內測。",
+        items: [
+          { item: "個人英文履歷 (CV)", required: "必備", detail: "呈現學業背景、實習與國際活動經驗" },
+          { item: "動機信 (Motivation Letter)", required: "必備", detail: "說明選擇 TBS（如航太管理或數據 AI 領域）與職涯目標之關聯" },
+          { item: "大學成績單、學位證明與高中畢業證書", required: "必備", detail: "大學歷年成績單＋學士證書（或預計畢業證明），另須備妥高中畢業證書影本（英譯）" },
+          { item: "英語能力檢定（或 TBS 內部英檢）", required: "必備", detail: "IELTS 6.5+、TOEFL iBT 90+、TOEIC 800+、Duolingo 100+，或預約 TBS 免費線上英檢" },
+          { item: "GMAT / GRE 成績單", required: "建議／選交", detail: "非強制必交，若有 GMAT 500+ / GRE 303+ 可作為學業優勢補充" },
+          { item: "有效護照影本", required: "必備", detail: "確認符合 MiM 年齡規定並檢附效期內護照資料頁" },
+          { item: "線上面試（預錄或視訊）", required: "必備流程", detail: "完成線上錄影／視訊面試以評估語言與入學動機" }
+        ]
+      },
       website: "https://www.tbs-education.com"
     },
     {
@@ -990,6 +1413,44 @@ window.FRENCH_BS_DATA = {
       applicationLinks: [
         { label: "Rennes SB MiM 招生與申請頁", url: "https://www.rennes-sb.com/programmes/master/master-in-management/" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master in Management (Grande École)", zh: "管理碩士（全英語極高國際化比例，與台灣多所大學有雙聯合作）", format: "2 年（可含 Gap Year）" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc in Global Business Management", zh: "全球商務管理碩士（含跨文化談判與地緣商業實務）", format: "15 個月" },
+            { name: "MSc in Supply Chain Management", zh: "供應鏈管理碩士（雷恩王牌領域，具業界實務認證）", format: "15 個月" },
+            { name: "MSc in Finance / International Financial Analysis", zh: "金融與國際財務分析碩士", format: "15 個月" },
+            { name: "MSc in Digital Marketing & Communication", zh: "數位行銷與傳播碩士", format: "15 個月" },
+            { name: "MSc in Luxury Marketing / Sustainable Management", zh: "精品行銷／永續管理與生態創新碩士", format: "15 個月" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "Executive MBA", zh: "高階主管企業管理碩士（雷恩／巴黎模組）", format: "18 個月在職" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機信、推薦信、大學成績單與學歷證明、英語檢定、護照、AI／線上錄影面試",
+        portalNote: "對台灣學生相當友善（多所台灣國立/私立大學有姊妹校雙聯協議），可選交 GMAT 或直接參加雷恩校內性向測驗；注意入學後畢業前多須補齊 IELTS 6.5 或 TOEIC 800。",
+        items: [
+          { item: "個人英文履歷 (CV)", required: "必備", detail: "詳列教育經歷、實習、交換與外語能力" },
+          { item: "動機信 / 申請短文 (Cover Letter / Essays)", required: "必備", detail: "闡述申請雷恩商學院與目標專攻的動機及職涯規劃" },
+          { item: "推薦信 (Recommendation Letter)", required: "必備／建議", detail: "1 封學術或實習主管推薦信（雙聯姊妹校學生可附校內提名信）" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "英文正式成績單＋學士畢業證書（應屆生附英文版在學證明）" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "入學接受 IELTS 6.0+、TOEFL 80+ 或 TOEIC 750+（2 年以上全英學位可豁免）" },
+          { item: "GMAT / GRE 或校內管理性向測驗", required: "選修／替代", detail: "可選交 GMAT/GRE，或直接完成雷恩線上管理性向評量" },
+          { item: "有效護照影本", required: "必備", detail: "效期內護照個人資料頁掃描檔" },
+          { item: "線上 AI／錄影面試", required: "必備流程", detail: "送件後透過系統完成英語線上問答面試" }
+        ]
+      },
       website: "https://www.rennes-sb.com"
     },
     {
@@ -1047,6 +1508,44 @@ window.FRENCH_BS_DATA = {
       applicationLinks: [
         { label: "IÉSEG PGE / MiM 招生與申請頁", url: "https://www.ieseg.fr/en/programs/grande-ecole-program/" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master in Management – Grande École Program", zh: "管理碩士（里爾／巴黎 La Défense 校區，國際生可直申 2 年碩士階段）", format: "2 年全職" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc in International Business (MIB)", zh: "國際商務碩士（全英語核心商業與跨國談判）", format: "1 年或 2 年" },
+            { name: "MSc in Finance", zh: "金融碩士（巴黎 La Défense 金融商業區就近實習）", format: "1 年或 2 年" },
+            { name: "MSc in AI & Data Analytics for Business", zh: "商業人工智慧與數據分析碩士", format: "1 年或 2 年" },
+            { name: "MSc in Digital Marketing & Customer Experience", zh: "數位行銷與顧客體驗管理碩士", format: "1 年或 2 年" },
+            { name: "MSc in Fashion Management / Sustainability", zh: "時尚管理／永續管理／商業顧問與分析碩士", format: "1 年或 2 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "IÉSEG International MBA", zh: "國際企業管理碩士（巴黎 La Défense 校區，需 3+ 年工作經驗）", format: "1 年全職" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機信、大學成績單、高中與大學學歷證明、英語檢定、推薦信（建議）、護照、真人面試",
+        portalNote: "IÉSEG 官網系統常同時檢核中學（高中）學歷證明以驗證大學入學資格；申請獎學金無須另寫分開申請書，隨入學檔案同步自動評核。",
+        items: [
+          { item: "個人英文履歷 (CV)", required: "必備", detail: "詳列學歷、實習經歷與跨文化團隊表現" },
+          { item: "動機陳述 (Motivation Statement)", required: "必備", detail: "說明選擇里爾或巴黎 La Défense 校區及目標學程之職涯動機" },
+          { item: "大學成績單與學歷證明（含高中畢業證書）", required: "必備", detail: "大學歷年英文成績單、學士證書／在學證明，系統另常須上傳高中畢業證書影本" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "IELTS 6.5+、TOEFL iBT 85+、TOEIC 850+ 或 Duolingo 105+（全英學位可豁免）" },
+          { item: "GMAT / GRE 成績單", required: "建議加分", detail: "商管／量化背景優異者部分 MSc 可免；提交高分對申請 25%–50% 獎學金極有幫助" },
+          { item: "推薦信 (Letters of Recommendation)", required: "建議／視項目", detail: "部分 MSc 或 PGE 碩士直申建議附上 1–2 封推薦信" },
+          { item: "有效護照影本", required: "必備", detail: "護照個人資料頁清晰掃描檔" },
+          { item: "線上一對一真人面試", required: "初審通過後", detail: "書審通過後受邀與招生官進行視訊面談（含簡短英語表達與職涯問答）" }
+        ]
+      },
       website: "https://www.ieseg.fr"
     },
     {
@@ -1104,6 +1603,44 @@ window.FRENCH_BS_DATA = {
       applicationLinks: [
         { label: "MBS Grande École / MiM 招生與申請", url: "https://www.mbs-education.com/programmes/grande-ecole-programme/" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Grande École Programme (MiM)", zh: "管理碩士（全法企業學徒制 Alternance 比例最高名校之一，極具性價比）", format: "2 年 Master 階段" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc in Global Finance / Fintech & Digital Finance", zh: "全球金融／金融科技與數位金融碩士", format: "1 年或 1.5 年" },
+            { name: "MSc in Supply Chain Management", zh: "供應鏈管理碩士", format: "1 年或 1.5 年" },
+            { name: "MSc in Digital Marketing & Omnichannel Strategy", zh: "數位行銷與全通路策略碩士", format: "1 年或 1.5 年" },
+            { name: "MSc in Luxury Marketing in a Sustainable World", zh: "永續奢華品行銷碩士", format: "1 年或 1.5 年" },
+            { name: "MSc in Big Data & Artificial Intelligence for Business", zh: "商業大數據與人工智慧碩士", format: "1 年或 1.5 年" },
+            { name: "MSc in International Business", zh: "國際商務碩士", format: "1 年或 1.5 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "MBS Executive MBA", zh: "高階主管企管碩士（蒙佩利爾／國際模組）", format: "在職模組制" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "英文 CV、英文動機信、證件照、近 3–5 年成績單、最高學歷證明、英語檢定、護照、錄影／視訊面試",
+        portalNote: "台灣 4 年制學士（240 ECTS）可直接申請 MBS 1 年快速軌 MSc 或 2 年制 MiM；若為 3 年制學士申請 1 年 MSc 才需附 3 年工作經驗。",
+        items: [
+          { item: "英文履歷 (CV in English)", required: "必備", detail: "1–2 頁英文履歷，突顯實習、打工與多元包容團隊經驗" },
+          { item: "英文動機信 (Cover Letter in English)", required: "必備", detail: "清楚說明申請動機與個人職涯規劃" },
+          { item: "大學歷年成績單（近 3–5 年）與最高學歷證明", required: "必備", detail: "英文版（或經認證翻譯本）歷年成績單＋學士學位證書／應屆在學證明" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "IELTS 6.0+、TOEFL iBT 80+ 或 TOEIC 785+（全英授課學位可依規定豁免）" },
+          { item: "GMAT / GRE 或校內線上測驗", required: "選交／替代", detail: "不強制 GMAT/GRE，但須完成申請系統內含之管理能力評估" },
+          { item: "護照影本與數位證件照", required: "必備", detail: "有效護照個人資料頁＋大頭照（ID photo）" },
+          { item: "線上即時／錄影面試", required: "必備流程", detail: "書審通過後參加線上視訊面試，通過者可同步申請 MBS Foundation 獎學金" }
+        ]
+      },
       website: "https://www.montpellier-bs.com"
     },
     {
@@ -1161,6 +1698,44 @@ window.FRENCH_BS_DATA = {
       applicationLinks: [
         { label: "BSB 國際生線上申請系統", url: "https://study.bsb-international.com/" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Master Grande École (MiM)", zh: "管理碩士（第戎／里昂校區，全英文軌＋百名國際生獎學金名額）", format: "2 年全職" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（MSc / MS）",
+          items: [
+            { name: "MSc Wine Management", zh: "葡萄酒管理碩士（世界頂尖 School of Wine & Spirits Business 王牌）", format: "1 年或 1.5 年" },
+            { name: "MSc Arts & Cultural Management", zh: "藝術與文化管理碩士（第戎校區特色領域）", format: "1 年" },
+            { name: "MSc Luxury Management & Innovation", zh: "奢侈品管理與創新碩士（第戎／里昂）", format: "1 年" },
+            { name: "MSc Corporate Finance & Investment Banking", zh: "企業金融與投資銀行碩士（里昂校區）", format: "1 年" },
+            { name: "MSc AI & Digital Technology Management", zh: "AI 與數位科技管理碩士（里昂校區）", format: "1 年" },
+            { name: "MSc Green Tech & Sustainable Societies", zh: "綠色科技與永續社會碩士", format: "1 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "MBA Wine & Spirits Business", zh: "葡萄酒與烈酒商業 MBA（全球葡萄酒產業管理高階代表學位，需 3+ 年經驗）", format: "1 年全職" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機陳述、1–2 封推薦信（或推薦人資訊）、成績單與學歷證明、英語檢定、護照與照片、錄影面試",
+        portalNote: "採 BSB Study International 滾動式申請；系統整合了非同步錄影面試步驟，錄取同時即會通知是否獲得 Future Leaders 獎學金減免。",
+        items: [
+          { item: "個人英文履歷 (CV)", required: "必備", detail: "詳列學經歷、實習與餐飲／酒類／文化或商管相關經驗" },
+          { item: "動機陳述 (Statement of Goals)", required: "必備", detail: "說明報考科系（例如葡萄酒管理、文化藝術或金融）的動機與背景契合度" },
+          { item: "推薦信／推薦人資訊", required: "必備", detail: "提交 1 封推薦信或依學程要求填寫 2 位推薦人聯絡方式" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "英文版正式成績單與學士畢業證書（應屆生附英文版在學證明）" },
+          { item: "英語能力檢定成績單", required: "必備", detail: "IELTS 6.0+、TOEFL iBT 80+ 或 Duolingo 100+（全英文學士可豁免）" },
+          { item: "有效護照影本與數位證件照", required: "必備", detail: "清晰護照資料頁＋標準大頭照" },
+          { item: "線上錄影面試", required: "必備流程", detail: "透過申請系統完成預錄英語面試問答（無強制要求 GMAT/GRE）" }
+        ]
+      },
       website: "https://www.bsb-education.com"
     },
     {
@@ -1220,6 +1795,42 @@ window.FRENCH_BS_DATA = {
         { label: "EM Strasbourg PGE 招生與申請頁", url: "https://www.em-strasbourg.com/en/programmes/programme-grande-ecole-master-management" },
         { label: "Études en France 簽證／申請系統", url: "https://etudesenfrance.diplomatie.gouv.fr/" }
       ],
+      programs: [
+        {
+          category: "旗艦管理碩士（MiM / PGE）",
+          items: [
+            { name: "Programme Grande École – Master in Management", zh: "管理碩士（全法唯一公立大學體系三認證高商，提供金融、行銷、供應鏈、歐盟商業等專攻）", format: "2 年全職" }
+          ]
+        },
+        {
+          category: "代表性專業碩士（Master / MSc）",
+          items: [
+            { name: "Master’s in International and European Business", zh: "國際與歐盟商業碩士（聚焦歐洲市場、跨境貿易與法德商業環境）", format: "1–2 年" },
+            { name: "Master of European Management Studies", zh: "歐洲管理研究雙學位碩士（法德雙聯軌道，與德國 ESB Reutlingen 合辦）", format: "2 年" },
+            { name: "Master’s in Supply Chain / Purchasing & Logistics", zh: "供應鏈與跨境物流碩士（利用萊茵河與法德樞紐優勢）", format: "1–2 年" },
+            { name: "Master’s in Tourism / Digital & Sustainable Business", zh: "旅遊管理／數位與永續商業碩士", format: "1–2 年" }
+          ]
+        },
+        {
+          category: "MBA / 高階學程",
+          items: [
+            { name: "EM Strasbourg MBA / Executive MBA", zh: "公立大學體系高 CP 值企業管理碩士（含國際管理與在職專班）", format: "12–18 個月" }
+          ]
+        }
+      ],
+      documentChecklist: {
+        summary: "CV、動機信、大學成績單與學歷證明、英語／法語（或德語）語言證明、護照、個人面試（免 GMAT）",
+        portalNote: "因隸屬公立史特拉斯堡大學，國際生通常須透過校方國際申請入口或 Études en France 系統遞件；雖免 GMAT，但若選修雙語或法德軌道須提供對應語言檢定。",
+        items: [
+          { item: "個人英文／法文履歷 (CV)", required: "必備", detail: "詳列大學主修、實習經歷與跨文化背景" },
+          { item: "動機信 (Cover Letter)", required: "必備", detail: "說明對歐盟商業環境、跨境產業與 EM Strasbourg 課程的興趣" },
+          { item: "大學歷年成績單與學位／在學證明", required: "必備", detail: "英文或法文版正式成績單與學士學位證書（在學生附在學證明，須注意公立系統對譯本之嚴格要求）" },
+          { item: "英語能力檢定（及法語／德語證明）", required: "必備", detail: "全英文軌須 IELTS 6.0–6.5+ 或 TOEFL 80+；雙語／法文軌另須 DELF B2 以上" },
+          { item: "推薦信 (Letters of Recommendation)", required: "視軌道／建議", detail: "部分國際雙聯軌道要求 1–2 封教授或雇主推薦信" },
+          { item: "有效護照與學歷認證文件", required: "必備", detail: "護照影本，並同步準備 Études en France 所需之台灣學歷驗證文件" },
+          { item: "線上個人面試", required: "初審通過後", detail: "無強制 GMAT；書審後進行英語／雙語個人動機面談" }
+        ]
+      },
       website: "https://www.em-strasbourg.com"
     }
   ],
@@ -1313,6 +1924,36 @@ window.FRENCH_BS_DATA = {
       period: "當年 9 月",
       title: "飛抵法國開學、辦理 CVEC 與銀行開戶",
       desc: "完成 CVEC 學生生活費繳納（約 €105）、線上啟用 VLS-TS 居留、開立銀行帳戶、註冊醫保（Ameli）並視資格評估 CAF 房補。"
+    }
+  ],
+
+  /**
+   * 台灣學生申請法國高商：共通必備文件總檢核指南
+   */
+  commonDocumentsGuide: [
+    {
+      phase: "階段一｜學校入學申請（前一年 10 月 – 當年 3 月）",
+      badge: "線上送件（PDF）",
+      items: [
+        "英文履歷（CV）：商管建議精簡為 1 頁，量化實習與專案成果。",
+        "動機信／線上短文（Motivation Letter / Essays）：針對校系特色（如多校區、奢華品、金融、航太、學徒制）客製。",
+        "推薦信（1–2 封）：Join a School 聯招固定 2 封；官網直申多為 1–2 封（建議 1 教授＋1 實習主管）。",
+        "英文版大學成績單與在學／畢業證明：可向台灣原校教務處申請官方英文正本掃描 PDF。",
+        "語言與標考成績：GMAT/GRE（Top 5 必備，多數 Top 6–16 選交）＋ IELTS/TOEFL（或部分學校接受 TOEIC / Duolingo / MOI）。",
+        "護照個人資料頁與白底數位證件照（部分學校如 TBS、IÉSEG 另要求高中畢業證書影本）。"
+      ]
+    },
+    {
+      phase: "階段二｜Campus France 面試與留法簽證（當年 6 – 8 月）",
+      badge: "Études en France 與簽證中心",
+      items: [
+        "高商正式錄取通知書（Admission Letter）與學費繳納／訂金收據。",
+        "中英文最高學歷畢業證書與歷年完整成績單（應屆生先以在學證明送件，領畢業證書後補件）。",
+        "台灣財力證明：一般須備妥足以支付在法第一年生活費之存款證明（約每月 €615 以上基準，實務建議準備等值 NT$ 40–50 萬以上活存／定存）。",
+        "法國住宿證明（Attestation d’hébergement）：宿舍合約、租屋契約或至少前三個月訂房／學校住宿保留證明。",
+        "Études en France 系統學歷認證與 Campus France 面試（獲 France Excellence 公費生可免面試費與簽證費）。",
+        "有效護照（效期須超過預計離境日 3 個月以上）及長期學生簽證 VLS-TS 申請表。"
+      ]
     }
   ]
 };
